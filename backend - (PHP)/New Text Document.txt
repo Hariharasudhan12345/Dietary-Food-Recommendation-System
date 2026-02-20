@@ -1,0 +1,41 @@
+<?php
+header('Content-Type: application/json');
+
+// Database connection settings
+$host = "localhost";    // Database host (usually localhost)
+$user = "root";         // Database username
+$password = "rdbms";  // Database password (replace with your actual password)
+$dbname = "dietary_app";    // Database name (replace with your actual database name)
+
+// Create connection to the database
+$conn = new mysqli($host, $user, $password, $dbname);
+
+// Check if the connection is successful
+if ($conn->connect_error) {
+    // If there's an error, send a JSON response with the error message
+    die(json_encode(['error' => 'Database connection failed: ' . $conn->connect_error]));
+}
+
+// SQL query to select all recipes from the recipes table
+$sql = "SELECT id, email, recipe_name, date FROM recipes"; 
+
+// Execute the query
+$result = $conn->query($sql);
+
+// Check if there are any rows in the result set
+if ($result->num_rows > 0) {
+    // Fetch the data as an associative array and store it in $recipes
+    $recipes = [];
+    while ($row = $result->fetch_assoc()) {
+        $recipes[] = $row;
+    }
+    // Send the data as JSON
+    echo json_encode($recipes);
+} else {
+    // If no recipes are found, send an empty array as JSON
+    echo json_encode([]);
+}
+
+// Close the database connection
+$conn->close();
+?>

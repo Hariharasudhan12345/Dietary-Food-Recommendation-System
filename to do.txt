@@ -1,0 +1,19 @@
+Dhanush:
+HARISH:
+user login 
+weight and height update weekly
+BMI calculation
+feedback with database integration
+
+Hari:
+SAI:
+##model can be chosen to provide random calculated 
+bmi calculation chart to find the calorie amount needed each day/meal
+ingredients preference
+add more choices of food per meal
+recommend food with the Sugar level chart made and use daily value %
+## Most of these processes happens like a while loop where user enters input, the programme uses while and if to categories the data and retrive the required set of meals anf the while loop happens until then. 
+
+
+Common:
+API model to provide Indian foods.
